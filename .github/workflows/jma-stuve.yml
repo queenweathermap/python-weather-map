@@ -7,7 +7,7 @@ name: Emagram (JMA confirmed data, previous day)
 on:
   # 定期起動は Cloudflare Worker(weathermap-scheduler)から workflow_dispatch で行う。
   # GitHub自身のcronは数時間遅れたり抜けたりして配信が成立しなかったため使わない。
-  # Worker側: JST 17:00(本命)と23:30(保険)に dry_run=0 で起動(他の回は未公開で何もせず終わる)。
+  # Worker側: JST 14:00/14:15/14:30/15:30/17:00/23:30 に dry_run=0 で起動(公開され次第、最初の回が配信)。
   # 気象庁のD日分は翌日13:40頃JSTに公開される(実測)。配信済みはR2目印でスキップされる。
   workflow_dispatch:
     inputs:

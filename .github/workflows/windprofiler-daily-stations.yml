@@ -1,15 +1,9 @@
 name: Run JMA Windprofiler (Daily Station Summary)
 
 on:
-  schedule:
-    # JST 03:00（前日分の4回が出そろった翌日に、前日分をまとめて配信する）
-    # UTC 18:00（前日）。他のワークフローと重複しない時刻。
-    # 観測データは多少遅れても実害が小さいため、GitHub Actions自体のscheduleに
-    # 戻す(Cloudflare Worker側でcronを後から追加編集した際、その追加分だけ
-    # 丸一日発火しない不具合が実際に起きたため、予測図系だけWorker側に残し、
-    # 観測データ系はこちらに戻した)。
-    - cron: "0 18 * * *"
-
+  # 定期起動は Cloudflare Worker(weathermap-scheduler)から workflow_dispatch で行う。
+  # JST 03:00（前日分の観測が出そろった翌日に、前日分をまとめて配信する）。
+  # ここに schedule を足すと二重配信になる。
   workflow_dispatch:
 
 jobs:
