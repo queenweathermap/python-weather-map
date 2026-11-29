@@ -81,7 +81,7 @@ def plot_stuve(levels, title, out_path, unit="kt"):
         td = np.array([a[2] for a in tprof if a[2] is not None])
         # 露点は連続して報じられる範囲だけ線で結ぶ(湿度打ち切り以降は描かない)
         if len(pd):
-            ax.plot(td, _y(pd), color="#1f77b4", lw=1.8, label="露点")
+            ax.plot(td, _y(pd), color="#1f77b4", lw=1.8, ls=(0, (4, 2)), label="露点")  # 破線: 飽和層で気温の線が隠れないように
     if wprof:
         wp = np.array([a[0] for a in wprof])
         d = np.radians([a[1] for a in wprof])
