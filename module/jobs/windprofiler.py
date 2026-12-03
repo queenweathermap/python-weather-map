@@ -60,7 +60,7 @@ from module.utils.notion_utils import archive_to_notion
 # プッシュ通知のタップ先。R2の生画像URLに直接飛ばすと、iOSスタンドアロンで
 # ツールバー無しの画面のまま身動きが取れなくなることがあるため、モーダル
 # ビューア(閉じるボタン付き)を持つ/member/ページに飛ばす
-# （weather_map.py / emagram_discord.py と同じ対処）。
+# （weather_map.py と同じ対処）。
 PWA_MEMBER_URL = os.environ.get("PWA_MEMBER_URL", "https://177chart.com/member/").strip()
 
 JST = timezone(timedelta(hours=9))

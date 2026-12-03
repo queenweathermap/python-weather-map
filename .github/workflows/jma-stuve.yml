@@ -1,9 +1,8 @@
 name: Emagram (JMA confirmed data, previous day)
 
 # 気象庁「過去の気象データ検索(高層)」の確定データから、15地点のStüve線図を
-# 合成して配信する(前日まとめ: 前日12Z+対象日00Zを並べる。2026-11-25に半日ずらしへ変更)。emagram-discord.yml(Wyoming版)の後継で、
-# 2026-11-24 に本番切替済み。Wyoming版は二重配信を避けるため schedule を外した
-# (手動実行は残してある)。手動実行の既定は DRY_RUN=1(配信せずプレビューのみ)。
+# 合成して配信する(前日まとめ: 前日12Z+対象日00Zを並べる。2026-11-25に半日ずらしへ変更)。
+# 手動実行の既定は DRY_RUN=1(配信せずプレビューのみ)。
 on:
   # 定期起動は Cloudflare Worker(weathermap-scheduler)から workflow_dispatch で行う。
   # GitHub自身のcronは数時間遅れたり抜けたりして配信が成立しなかったため使わない。
@@ -38,14 +37,10 @@ jobs:
       R2_PREFIX: "emagram"
       R2_RETENTION_DAYS: "21"
       R2_CLEANUP_DRY_RUN: "0"
-      DISCORD_DM_ENABLE: "0"
-      DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
       NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
       NOTION_SUBSCRIBERS_DATABASE_ID: ${{ secrets.NOTION_SUBSCRIBERS_DATABASE_ID }}
       ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
       ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
-      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-      RESEND_FROM_EMAIL: ${{ secrets.RESEND_FROM_EMAIL }}
       NOTION_ENABLE: "1"
       NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
       NOTION_IMPORT_IMAGES: "1"
