@@ -30,9 +30,10 @@ REFERENCE_LINKS = [
     ("気象庁 天気予報", "https://www.jma.go.jp/bosai/forecast/"),
     ("気象庁 気象衛星", "https://www.jma.go.jp/bosai/map.html#5/34.5/137/&elem=ir&contents=himawari"),
     ("気象庁 波浪実況・予想図", "https://www.data.jma.go.jp/waveinf/tile/jp/#zoom:4/lat:34.000000/lon:135.000000/mapheight:600/colordepth:normal/element:wave"),
+    ("気象庁 流域雨量指数", "https://www.jma.go.jp/bosai/floodindex/#filter_type=0"),
+    ("気象庁 ウィンドプロファイラ", "https://www.jma.go.jp/bosai/windprofiler/"),
     ("国土交通省 水文水質データベース", "https://www1.river.go.jp/"),
     ("University of Wyoming", "https://weather.arcc.uwyo.edu/upperair/"),
-    ("気象庁 ウィンドプロファイラ", "https://www.jma.go.jp/bosai/windprofiler/"),
 ]
 
 
